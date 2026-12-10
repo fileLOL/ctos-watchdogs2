@@ -7,7 +7,7 @@ PWA instalable. Interfaz original inspirada en la estética tecnológica de Watc
 - Geolocalización con permiso explícito y meteorología actual de Open-Meteo.
 - Mapa de OpenStreetMap.
 - Accesos rápidos a marcador, SMS, correo y selector de contactos cuando el navegador lo soporta.
-- **App Launcher configurable**: iconos para abrir apps/URLs/funciones internas, con plantillas por perfil digital (Personal, Professional, Creador, Viatger, Utilitats de dispositiu) y editor completo (afegir/editar/esborrar/restablir). Configuración guardada en localStorage.
+- **App Launcher configurable (extenso)**: catàleg integrat amb +150 apps/accés (cerca + categories), plantilles per perfil (Personal, Professional, Creador, Viatger, Utilitats, Gamer, Estudiant, Catalunya/BCN), editor complet (afegir/editar/esborrar/duplicar/reordenar), color d'icona, import/export JSON. Configuració guardada en localStorage.
 - Escáner QR/códigos de barras con cámara (requiere HTTPS y permisos; BarcodeDetector depende del navegador).
 - Registro local de eventos, alias y ciudad guardados en el dispositivo.
 - PWA con caché básica para abrir la interfaz sin conexión.

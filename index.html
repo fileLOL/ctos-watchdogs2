@@ -61,25 +61,36 @@
  <div class="launcher-config" id="launcherConfig" hidden>
   <div class="config-row">
    <label class="field grow">PERFIL DIGITAL
-    <select id="launcherProfile">
-     <option value="personal">Personal</option>
-     <option value="professional">Professional</option>
-     <option value="creator">Creador</option>
-     <option value="traveler">Viatger</option>
-     <option value="device">Utilitats dispositiu</option>
-    </select>
+    <select id="launcherProfile"></select>
    </label>
    <button class="action small" id="applyTemplateBtn">APLICAR PLANTILLA <span>+</span></button>
   </div>
   <div class="config-row">
    <button class="subaction" id="addLauncherBtn">+ AFEGIR ICONA</button>
    <button class="subaction" id="resetLauncherBtn">RESTABLIR PERFIL</button>
+   <button class="subaction" id="exportLauncherBtn">EXPORTAR JSON</button>
+   <button class="subaction" id="importLauncherBtn">IMPORTAR JSON</button>
+   <button class="subaction danger-text" id="clearLauncherBtn">BUDA TOT</button>
+   <input type="file" id="importLauncherFile" accept="application/json" hidden>
   </div>
+
+  <div class="catalog-box">
+   <div class="sectionhead"><span class="tag">CATÀLEG D'APPS</span><span class="muted" id="catalogCount">0</span></div>
+   <div class="config-row">
+    <label class="field grow">CERCAR APP<input id="catalogSearch" placeholder="Cerca per nom, categoria o URL..."></label>
+    <label class="field">CATEGORIA<select id="catalogCat"></select></label>
+   </div>
+   <div id="catalogResults" class="catalog-results"></div>
+   <p class="hint">Clica una app del catàleg per afegir-la al llançador. Pots editar-la després (icona, nom, URL, color, tipus).</p>
+  </div>
+
   <div id="launcherEditor" class="launcher-editor" hidden>
    <input type="hidden" id="editId">
    <div class="config-grid">
-    <label class="field">ETIQUETA<input id="editLabel" maxlength="18" placeholder="Nom"></label>
-    <label class="field">ICONA<input id="editIcon" maxlength="4" placeholder="☎"></label>
+    <label class="field">ETIQUETA<input id="editLabel" maxlength="22" placeholder="Nom"></label>
+    <label class="field">ICONA (emoji/text)<input id="editIcon" maxlength="4" placeholder="☎"></label>
+    <label class="field">CATEGORIA<input id="editCat" maxlength="20" placeholder="Personal / Xarxes..."></label>
+    <label class="field">COLOR<input id="editColor" type="color" value="#22dce8"></label>
     <label class="field">TIPUS
      <select id="editType">
       <option value="url">Web URL (https)</option>
@@ -108,8 +119,10 @@
     <button class="action small" id="saveLauncherBtn">GUARDAR ICONA <span>✓</span></button>
     <button class="subaction" id="cancelEditBtn">CANCEL·LAR</button>
    </div>
-   <p class="hint">Els accessos obren apps/URLs del sistema (https, tel, sms, mailto). Les PWA no poden llistar ni obrir qualsevol app instal·lada pel nom de paquet.</p>
+   <p class="hint">Els accessos obren apps/URLs del sistema (https, tel, sms, mailto) o funcions internes. Una PWA no pot llistar/obrir apps natives arbitràries pel nom de paquet; usa URL/esquemes compatibles.</p>
   </div>
+
+  <div class="sectionhead list-head"><span class="tag">ICONES CONFIGURADES</span><span class="muted">EDITA / ORDENA / DUPLICA / ESBORRA</span></div>
   <ul id="launcherList" class="launcher-list"></ul>
  </div>
 </section>
