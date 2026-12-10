@@ -94,6 +94,8 @@
     <label class="field">TIPUS
      <select id="editType">
       <option value="url">Web URL (https)</option>
+      <option value="scheme">App / esquema (whatsapp://, spotify:, geo:, etc.)</option>
+      <option value="intent">Android intent:// (obre app per paquet/esquema)</option>
       <option value="tel">Telèfon (tel:)</option>
       <option value="sms">SMS (sms:)</option>
       <option value="mailto">Correu (mailto:)</option>
@@ -113,13 +115,15 @@
       <option value="contacts">Contactes</option>
      </select>
     </label>
-    <label class="field grow" id="valueWrap">VALOR / DESTÍ<input id="editValue" placeholder="https://... / número / correu"></label>
+    <label class="field grow" id="valueWrap">VALOR / DESTÍ<input id="editValue" placeholder="https://... / whatsapp:// / intent://..."></label>
+    <label class="field" id="pkgWrap" hidden>PAQUET ANDROID (opcional, genera intent://)<input id="editPackage" placeholder="com.whatsapp"></label>
+    <label class="field" id="fallbackWrap" hidden>FALLBACK URL (si l'app no s'obre)<input id="editFallback" placeholder="https://play.google.com/store/apps/details?id=..."></label>
    </div>
    <div class="config-row">
     <button class="action small" id="saveLauncherBtn">GUARDAR ICONA <span>✓</span></button>
     <button class="subaction" id="cancelEditBtn">CANCEL·LAR</button>
    </div>
-   <p class="hint">Els accessos obren apps/URLs del sistema (https, tel, sms, mailto) o funcions internes. Una PWA no pot llistar/obrir apps natives arbitràries pel nom de paquet; usa URL/esquemes compatibles.</p>
+   <p class="hint">Pot obrir qualsevol app que exposi un esquema/intent (p.ex. <code>whatsapp://</code>, <code>spotify:</code>, <code>intent://...;package=com.whatsapp;end</code>). Limitació de plataforma: una PWA/web no pot enumerar ni forçar l'obertura d'apps privades sense esquema; per això l'editor permet posar esquema/intent/paquet manualment.</p>
   </div>
 
   <div class="sectionhead list-head"><span class="tag">ICONES CONFIGURADES</span><span class="muted">EDITA / ORDENA / DUPLICA / ESBORRA</span></div>

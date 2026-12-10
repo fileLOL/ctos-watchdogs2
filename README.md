@@ -13,8 +13,9 @@ PWA instalable. Interfaz original inspirada en la estética tecnológica de Watc
 - PWA con caché básica para abrir la interfaz sin conexión.
 
 ## App Launcher (nota)
-- Funciona con enllaços web (https://) i esquemes estàndard (	el:, sms:, mailto:) i funcions internes del panell.
-- Una PWA no pot llistar ni obrir qualsevol app instal·lada pel nom de paquet de forma universal; per això s'usen URL/esquemes compatibles.
+- Pot obrir apps via: `https://` (web), esquemes d'app (`whatsapp://`, `spotify:`, `geo:`, `tg://`...), `tel:`, `sms:`, `mailto:`, funcions internes, i `intent://` Android (amb `package` i `fallback`).
+- L'editor permet configurar manualment qualsevol app: esquema, intent, paquet Android i URL de fallback.
+- Limitació real de plataforma: una PWA/web **no pot enumerar les apps instal·lades** ni obrir apps que no exposin un esquema/intent públic. Amb esquemes/intent configurats manualment sí es pot obrir qualsevol app compatible del dispositiu.
 
 ## Instalar en Android
 1. Publica la carpeta en un hosting HTTPS (GitHub Pages, Netlify o Vercel).

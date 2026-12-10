@@ -30,18 +30,18 @@ document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{const 
 const CATEGORIES=['Comunicació','Xarxes','Google','Microsoft','Productivitat','Multimèdia','Viatges','Compres','Finances','Notícies','Utilitats','Salut','Desenvolupament','Catalunya','IA','Jocs'];
 const APP_CATALOG=[
   {cat:'Comunicació',icon:'✆',label:'Telèfon',type:'internal',value:'phone'},{cat:'Comunicació',icon:'✉',label:'SMS',type:'internal',value:'sms'},{cat:'Comunicació',icon:'@',label:'Correu',type:'internal',value:'email'},{cat:'Comunicació',icon:'☺',label:'Contactes',type:'internal',value:'contacts'},
-  {cat:'Comunicació',icon:'✦',label:'WhatsApp',type:'url',value:'https://wa.me/'},{cat:'Comunicació',icon:'✈',label:'Telegram',type:'url',value:'https://web.telegram.org/'},{cat:'Comunicació',icon:'◈',label:'Signal',type:'url',value:'https://signal.org/'},{cat:'Comunicació',icon:'💬',label:'Messenger',type:'url',value:'https://www.messenger.com/'},
+  {cat:'Comunicació',icon:'✦',label:'WhatsApp',type:'scheme',value:'whatsapp://send',package:'com.whatsapp',fallback:'https://wa.me/'},{cat:'Comunicació',icon:'✈',label:'Telegram',type:'scheme',value:'tg://',package:'org.telegram.messenger',fallback:'https://web.telegram.org/'},{cat:'Comunicació',icon:'◈',label:'Signal',type:'scheme',value:'sgnl://',package:'org.thoughtcrime.securesms',fallback:'https://signal.org/'},{cat:'Comunicació',icon:'💬',label:'Messenger',type:'scheme',value:'fb-messenger://',package:'com.facebook.orca',fallback:'https://www.messenger.com/'},
   {cat:'Comunicació',icon:'☏',label:'Discord',type:'url',value:'https://discord.com/app'},{cat:'Comunicació',icon:'⌂',label:'Slack',type:'url',value:'https://app.slack.com/'},{cat:'Comunicació',icon:'👥',label:'Teams',type:'url',value:'https://teams.microsoft.com/'},{cat:'Comunicació',icon:'📹',label:'Zoom',type:'url',value:'https://app.zoom.us/'},
   {cat:'Comunicació',icon:'📞',label:'Google Meet',type:'url',value:'https://meet.google.com/'},{cat:'Comunicació',icon:'🟢',label:'Skype',type:'url',value:'https://web.skype.com/'},{cat:'Comunicació',icon:'🧵',label:'Threads',type:'url',value:'https://www.threads.net/'},{cat:'Comunicació',icon:'📮',label:'Gmail',type:'url',value:'https://mail.google.com/'},
   {cat:'Comunicació',icon:'📧',label:'Outlook',type:'url',value:'https://outlook.live.com/'},{cat:'Comunicació',icon:'🔒',label:'Proton Mail',type:'url',value:'https://mail.proton.me/'},{cat:'Comunicació',icon:'📨',label:'Yahoo Mail',type:'url',value:'https://mail.yahoo.com/'},{cat:'Comunicació',icon:'📬',label:'Tutanota',type:'url',value:'https://app.tuta.com/'},
 
-  {cat:'Xarxes',icon:'◉',label:'Instagram',type:'url',value:'https://www.instagram.com/'},{cat:'Xarxes',icon:'f',label:'Facebook',type:'url',value:'https://www.facebook.com/'},{cat:'Xarxes',icon:'X',label:'X / Twitter',type:'url',value:'https://x.com/'},{cat:'Xarxes',icon:'in',label:'LinkedIn',type:'url',value:'https://www.linkedin.com/'},
-  {cat:'Xarxes',icon:'▶',label:'YouTube',type:'url',value:'https://www.youtube.com/'},{cat:'Xarxes',icon:'♪',label:'TikTok',type:'url',value:'https://www.tiktok.com/'},{cat:'Xarxes',icon:'📌',label:'Pinterest',type:'url',value:'https://www.pinterest.com/'},{cat:'Xarxes',icon:'👻',label:'Snapchat',type:'url',value:'https://www.snapchat.com/'},
+  {cat:'Xarxes',icon:'◉',label:'Instagram',type:'scheme',value:'instagram://app',package:'com.instagram.android',fallback:'https://www.instagram.com/'},{cat:'Xarxes',icon:'f',label:'Facebook',type:'scheme',value:'fb://facewebmodal/f?href=https://www.facebook.com/',package:'com.facebook.katana',fallback:'https://www.facebook.com/'},{cat:'Xarxes',icon:'X',label:'X / Twitter',type:'scheme',value:'twitter://',package:'com.twitter.android',fallback:'https://x.com/'},{cat:'Xarxes',icon:'in',label:'LinkedIn',type:'scheme',value:'linkedin://',package:'com.linkedin.android',fallback:'https://www.linkedin.com/'},
+  {cat:'Xarxes',icon:'▶',label:'YouTube',type:'scheme',value:'vnd.youtube://',package:'com.google.android.youtube',fallback:'https://www.youtube.com/'},{cat:'Xarxes',icon:'♪',label:'TikTok',type:'scheme',value:'snssdk1233://',package:'com.zhiliaoapp.musically',fallback:'https://www.tiktok.com/'},{cat:'Xarxes',icon:'📌',label:'Pinterest',type:'scheme',value:'pinterest://',package:'com.pinterest',fallback:'https://www.pinterest.com/'},{cat:'Xarxes',icon:'👻',label:'Snapchat',type:'scheme',value:'snapchat://',package:'com.snapchat.android',fallback:'https://www.snapchat.com/'},
   {cat:'Xarxes',icon:'🦋',label:'Bluesky',type:'url',value:'https://bsky.app/'},{cat:'Xarxes',icon:'🐘',label:'Mastodon',type:'url',value:'https://mastodon.social/'},{cat:'Xarxes',icon:'🤖',label:'Reddit',type:'url',value:'https://www.reddit.com/'},{cat:'Xarxes',icon:'📺',label:'Twitch',type:'url',value:'https://www.twitch.tv/'},
   {cat:'Xarxes',icon:'🎮',label:'Kick',type:'url',value:'https://kick.com/'},{cat:'Xarxes',icon:'📷',label:'BeReal',type:'url',value:'https://bereal.com/'},{cat:'Xarxes',icon:'💼',label:'Glassdoor',type:'url',value:'https://www.glassdoor.com/'},{cat:'Xarxes',icon:'🌐',label:'Tumblr',type:'url',value:'https://www.tumblr.com/'},
 
   {cat:'Google',icon:'G',label:'Google',type:'url',value:'https://www.google.com/'},{cat:'Google',icon:'▦',label:'Calendar',type:'url',value:'https://calendar.google.com/'},{cat:'Google',icon:'◫',label:'Drive',type:'url',value:'https://drive.google.com/'},{cat:'Google',icon:'📄',label:'Docs',type:'url',value:'https://docs.google.com/'},
-  {cat:'Google',icon:'📊',label:'Sheets',type:'url',value:'https://sheets.google.com/'},{cat:'Google',icon:'📽',label:'Slides',type:'url',value:'https://slides.google.com/'},{cat:'Google',icon:'🖼',label:'Photos',type:'url',value:'https://photos.google.com/'},{cat:'Google',icon:'⌖',label:'Google Maps',type:'url',value:'https://www.google.com/maps'},
+  {cat:'Google',icon:'📊',label:'Sheets',type:'url',value:'https://sheets.google.com/'},{cat:'Google',icon:'📽',label:'Slides',type:'url',value:'https://slides.google.com/'},{cat:'Google',icon:'🖼',label:'Photos',type:'url',value:'https://photos.google.com/'},{cat:'Google',icon:'⌖',label:'Google Maps',type:'scheme',value:'geo:0,0?q=Barcelona',package:'com.google.android.apps.maps',fallback:'https://www.google.com/maps'},
   {cat:'Google',icon:'📰',label:'Google News',type:'url',value:'https://news.google.com/'},{cat:'Google',icon:'文',label:'Translate',type:'url',value:'https://translate.google.com/'},{cat:'Google',icon:'🔑',label:'Passwords',type:'url',value:'https://passwords.google.com/'},{cat:'Google',icon:'🛡',label:'My Account',type:'url',value:'https://myaccount.google.com/'},
   {cat:'Google',icon:'🎵',label:'YouTube Music',type:'url',value:'https://music.youtube.com/'},{cat:'Google',icon:'🏪',label:'Play Store',type:'url',value:'https://play.google.com/'},{cat:'Google',icon:'📓',label:'Keep',type:'url',value:'https://keep.google.com/'},{cat:'Google',icon:'📋',label:'Forms',type:'url',value:'https://forms.google.com/'},
   {cat:'Google',icon:'🔎',label:'Google Lens',type:'url',value:'https://lens.google.com/'},{cat:'Google',icon:'🏠',label:'Google Home',type:'url',value:'https://home.google.com/'},{cat:'Google',icon:'💳',label:'Google Wallet',type:'url',value:'https://wallet.google.com/'},{cat:'Google',icon:'🤖',label:'Gemini',type:'url',value:'https://gemini.google.com/'},
@@ -56,18 +56,18 @@ const APP_CATALOG=[
   {cat:'Productivitat',icon:'🖨',label:'Adobe Acrobat',type:'url',value:'https://acrobat.adobe.com/'},{cat:'Productivitat',icon:'✍',label:'DocuSign',type:'url',value:'https://app.docusign.com/'},{cat:'Productivitat',icon:'📅',label:'Calendly',type:'url',value:'https://calendly.com/'},{cat:'Productivitat',icon:'🔗',label:'Bitly',type:'url',value:'https://bitly.com/'},
   {cat:'Productivitat',icon:'📑',label:'Miro',type:'url',value:'https://miro.com/'},{cat:'Productivitat',icon:'🗃',label:'Airtable',type:'url',value:'https://airtable.com/'},{cat:'Productivitat',icon:'🧾',label:'Evernote',type:'url',value:'https://www.evernote.com/'},{cat:'Productivitat',icon:'📖',label:'Obsidian Publish',type:'url',value:'https://publish.obsidian.md/'},
 
-  {cat:'Multimèdia',icon:'🎧',label:'Spotify',type:'url',value:'https://open.spotify.com/'},{cat:'Multimèdia',icon:'🍎',label:'Apple Music',type:'url',value:'https://music.apple.com/'},{cat:'Multimèdia',icon:'☁',label:'SoundCloud',type:'url',value:'https://soundcloud.com/'},{cat:'Multimèdia',icon:'🎬',label:'Netflix',type:'url',value:'https://www.netflix.com/'},
+  {cat:'Multimèdia',icon:'🎧',label:'Spotify',type:'scheme',value:'spotify://',package:'com.spotify.music',fallback:'https://open.spotify.com/'},{cat:'Multimèdia',icon:'🍎',label:'Apple Music',type:'url',value:'https://music.apple.com/'},{cat:'Multimèdia',icon:'☁',label:'SoundCloud',type:'url',value:'https://soundcloud.com/'},{cat:'Multimèdia',icon:'🎬',label:'Netflix',type:'url',value:'https://www.netflix.com/'},
   {cat:'Multimèdia',icon:'🏰',label:'Disney+',type:'url',value:'https://www.disneyplus.com/'},{cat:'Multimèdia',icon:'📦',label:'Prime Video',type:'url',value:'https://www.primevideo.com/'},{cat:'Multimèdia',icon:'🎞',label:'HBO Max',type:'url',value:'https://www.max.com/'},{cat:'Multimèdia',icon:'🎥',label:'Filmin',type:'url',value:'https://www.filmin.es/'},
   {cat:'Multimèdia',icon:'📻',label:'TVC Play',type:'url',value:'https://www.3cat.cat/3cat/directes/tv3/'},{cat:'Multimèdia',icon:'📡',label:'RTVE Play',type:'url',value:'https://www.rtve.es/play/'},{cat:'Multimèdia',icon:'🎙',label:'Podcasts Google',type:'url',value:'https://podcasts.google.com/'},{cat:'Multimèdia',icon:'📸',label:'Google Fotos',type:'url',value:'https://photos.google.com/'},
   {cat:'Multimèdia',icon:'📺',label:'Movistar+',type:'url',value:'https://ver.movistarplus.es/'},{cat:'Multimèdia',icon:'🎵',label:'Deezer',type:'url',value:'https://www.deezer.com/'},{cat:'Multimèdia',icon:'📻',label:'iVoox',type:'url',value:'https://www.ivoox.com/'},{cat:'Multimèdia',icon:'🎤',label:'Karaoke YouTube',type:'url',value:'https://www.youtube.com/results?search_query=karaoke'},
 
-  {cat:'Viatges',icon:'⌖',label:'Google Maps',type:'url',value:'https://www.google.com/maps'},{cat:'Viatges',icon:'🗺',label:'Waze',type:'url',value:'https://www.waze.com/live-map'},{cat:'Viatges',icon:'🚕',label:'Uber',type:'url',value:'https://m.uber.com/'},{cat:'Viatges',icon:'🚗',label:'Cabify',type:'url',value:'https://cabify.com/'},
+  {cat:'Viatges',icon:'⌖',label:'Google Maps',type:'scheme',value:'geo:0,0?q=Barcelona',package:'com.google.android.apps.maps',fallback:'https://www.google.com/maps'},{cat:'Viatges',icon:'🗺',label:'Waze',type:'scheme',value:'waze://',package:'com.waze',fallback:'https://www.waze.com/live-map'},{cat:'Viatges',icon:'🚕',label:'Uber',type:'scheme',value:'uber://',package:'com.ubercab',fallback:'https://m.uber.com/'},{cat:'Viatges',icon:'🚗',label:'Cabify',type:'scheme',value:'cabify://',package:'com.cabify.rider',fallback:'https://cabify.com/'},
   {cat:'Viatges',icon:'✈',label:'Booking',type:'url',value:'https://www.booking.com/'},{cat:'Viatges',icon:'🏠',label:'Airbnb',type:'url',value:'https://www.airbnb.com/'},{cat:'Viatges',icon:'🏨',label:'Hotels',type:'url',value:'https://www.hotels.com/'},{cat:'Viatges',icon:'🌍',label:'Tripadvisor',type:'url',value:'https://www.tripadvisor.com/'},
   {cat:'Viatges',icon:'🚆',label:'Renfe',type:'url',value:'https://www.renfe.com/'},{cat:'Viatges',icon:'🚄',label:'Omio',type:'url',value:'https://www.omio.com/'},{cat:'Viatges',icon:'🚌',label:'TMB Barcelona',type:'url',value:'https://www.tmb.cat/'},{cat:'Viatges',icon:'🚇',label:'Google Transit',type:'url',value:'https://www.google.com/maps/dir/?travelmode=transit'},
   {cat:'Viatges',icon:'🅿',label:'Parkimeter',type:'url',value:'https://parkimeter.es/'},{cat:'Viatges',icon:'⛽',label:'Gasolineras',type:'url',value:'https://www.google.com/maps/search/gasolinera+cerca'},{cat:'Viatges',icon:'☀',label:'Meteo/GPS',type:'internal',value:'locate'},{cat:'Viatges',icon:'📍',label:'Obrir Mapa',type:'internal',value:'map'},
   {cat:'Viatges',icon:'🛫',label:'Skyscanner',type:'url',value:'https://www.skyscanner.es/'},{cat:'Viatges',icon:'🚲',label:'Bicing',type:'url',value:'https://www.bicing.barcelona/'},
 
-  {cat:'Compres',icon:'🛒',label:'Amazon',type:'url',value:'https://www.amazon.es/'},{cat:'Compres',icon:'🛍',label:'AliExpress',type:'url',value:'https://www.aliexpress.com/'},{cat:'Compres',icon:'🏷',label:'Wallapop',type:'url',value:'https://es.wallapop.com/'},{cat:'Compres',icon:'👗',label:'Shein',type:'url',value:'https://www.shein.com/'},
+  {cat:'Compres',icon:'🛒',label:'Amazon',type:'scheme',value:'com.amazon.mobile.shopping://',package:'com.amazon.mShop.android.shopping',fallback:'https://www.amazon.es/'},{cat:'Compres',icon:'🛍',label:'AliExpress',type:'url',value:'https://www.aliexpress.com/'},{cat:'Compres',icon:'🏷',label:'Wallapop',type:'url',value:'https://es.wallapop.com/'},{cat:'Compres',icon:'👗',label:'Shein',type:'url',value:'https://www.shein.com/'},
   {cat:'Compres',icon:'🍔',label:'Glovo',type:'url',value:'https://glovoapp.com/'},{cat:'Compres',icon:'🥡',label:'Uber Eats',type:'url',value:'https://www.ubereats.com/'},{cat:'Compres',icon:'🍕',label:'Just Eat',type:'url',value:'https://www.just-eat.es/'},{cat:'Compres',icon:'🛒',label:'Mercadona',type:'url',value:'https://tienda.mercadona.es/'},
   {cat:'Compres',icon:'🏬',label:'El Corte Inglés',type:'url',value:'https://www.elcorteingles.es/'},{cat:'Compres',icon:'📦',label:'eBay',type:'url',value:'https://www.ebay.es/'},{cat:'Compres',icon:'👟',label:'Zalando',type:'url',value:'https://www.zalando.es/'},{cat:'Compres',icon:'🔧',label:'Leroy Merlin',type:'url',value:'https://www.leroymerlin.es/'},
   {cat:'Compres',icon:'🍏',label:'Carrefour',type:'url',value:'https://www.carrefour.es/'},{cat:'Compres',icon:'🏪',label:'Ikea',type:'url',value:'https://www.ikea.com/es/'},{cat:'Compres',icon:'💻',label:'PcComponentes',type:'url',value:'https://www.pccomponentes.com/'},{cat:'Compres',icon:'🎁',label:'Decathlon',type:'url',value:'https://www.decathlon.es/'},
@@ -122,19 +122,67 @@ const LAUNCHER_KEY='ctos-launcher-v2';
 function loadLauncher(){try{const s=JSON.parse(localStorage.getItem(LAUNCHER_KEY)||'null'); if(s&&Array.isArray(s.items)&&s.profile) return migrate(s);}catch(e){} 
   try{const v1=JSON.parse(localStorage.getItem('ctos-launcher-v1')||'null'); if(v1&&Array.isArray(v1.items)) return migrate({profile:v1.profile||'personal',items:v1.items});}catch(e){}
   return defaultLauncher();}
-function migrate(s){s.items=s.items.map(it=>({id:it.id||uid(),icon:it.icon||'◆',label:it.label||'App',type:it.type||'url',value:it.value||'',cat:it.cat||'',color:it.color||''})); if(!TEMPLATES[s.profile]) s.profile='personal'; return s;}
+function migrate(s){s.items=s.items.map(it=>({id:it.id||uid(),icon:it.icon||'◆',label:it.label||'App',type:it.type||'url',value:it.value||'',cat:it.cat||'',color:it.color||'',package:it.package||'',fallback:it.fallback||''})); if(!TEMPLATES[s.profile]) s.profile='personal'; return s;}
 let launcher=loadLauncher();
 function saveLauncher(){localStorage.setItem(LAUNCHER_KEY,JSON.stringify(launcher));}
 function profileLabel(p){return (TEMPLATES[p]?.label||p||'').toUpperCase();}
-function typeLabel(t){return ({url:'WEB',tel:'TEL',sms:'SMS',mailto:'MAIL',internal:'FUNC'})[t]||t;}
+function typeLabel(t){return ({url:'WEB',tel:'TEL',sms:'SMS',mailto:'MAIL',internal:'FUNC',scheme:'APP',intent:'INTENT'})[t]||t;}
 
+function isSafeSchemeUrl(v){
+  if(!v) return false;
+  if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(v)) {
+    const lower=v.toLowerCase();
+    return !lower.startsWith('javascript:') && !lower.startsWith('data:') && !lower.startsWith('vbscript:');
+  }
+  return false;
+}
+function buildIntentUrl(pkg, schemeUrl, fallback){
+  const safePkg=(pkg||'').trim();
+  let path='//';
+  if(schemeUrl){
+    const m=schemeUrl.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\/?(.*)$/);
+    if(m){ path='//'+m[2]; }
+  }
+  let intent='intent:'+path+'#Intent;';
+  if(schemeUrl){ const m=schemeUrl.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/); if(m) intent += 'scheme='+m[1]+';'; }
+  if(safePkg) intent += 'package='+encodeURIComponent(safePkg)+';';
+  if(fallback && /^https?:\/\//i.test(fallback)) intent += 'S.browser_fallback_url='+encodeURIComponent(fallback)+';';
+  intent += 'end';
+  return intent;
+}
 function runLauncherItem(item){
   log('LAUNCH '+item.label);
   if(item.type==='internal'){const fn=internalActions[item.value]; if(fn) return fn(); toast('Funció interna no disponible'); return;}
   if(item.type==='tel'){const v=(item.value||'').replace(/[^\d+]/g,''); if(!v){return internalActions.phone();} location.href='tel:'+v; return;}
   if(item.type==='sms'){const v=(item.value||'').replace(/[^\d+]/g,''); location.href='sms:'+v; return;}
   if(item.type==='mailto'){location.href='mailto:'+(item.value||''); return;}
-  if(item.type==='url'){let v=(item.value||'').trim(); if(!v){toast('Aquest accés no té URL');return;} if(!/^https?:\/\//i.test(v)){toast('Només es permeten URLs https://');return;} open(v,'_blank','noopener'); return;}
+  if(item.type==='url'){
+    let v=(item.value||'').trim(); if(!v){toast('Aquest accés no té URL');return;}
+    if(!/^https?:\/\//i.test(v)){toast('URL web no vàlida (usa https:// o tipus "App/esquema")');return;}
+    open(v,'_blank','noopener'); return;
+  }
+  if(item.type==='scheme'){
+    let v=(item.value||'').trim(); if(!v){toast("Falta l'esquema de l'app (ex: whatsapp://send)");return;}
+    if(!isSafeSchemeUrl(v)){toast('Esquema no vàlid');return;}
+    // try opening app scheme; for Android package fallback build intent when package provided
+    if(item.package && /Android/i.test(navigator.userAgent)){
+      location.href = buildIntentUrl(item.package, v, item.fallback||('https://play.google.com/store/apps/details?id='+encodeURIComponent(item.package)));
+      return;
+    }
+    location.href = v;
+    // fallback to web after short delay when possible
+    if(item.fallback && /^https?:\/\//i.test(item.fallback)){
+      setTimeout(()=>{ if(document.hasFocus()) open(item.fallback,'_blank','noopener'); }, 1200);
+    }
+    return;
+  }
+  if(item.type==='intent'){
+    let v=(item.value||'').trim();
+    if(item.package && !v){ v = buildIntentUrl(item.package, item.scheme||'', item.fallback||('https://play.google.com/store/apps/details?id='+encodeURIComponent(item.package))); }
+    if(!v){toast('Falta intent:// o paquet Android');return;}
+    if(!/^intent:/i.test(v)){toast('Un intent ha de començar per intent://');return;}
+    location.href = v; return;
+  }
   toast("Tipus d'accés no suportat");
 }
 
@@ -146,7 +194,7 @@ function renderLauncher(){
     const b=document.createElement('button'); b.className='tool'; if(item.color) b.style.borderColor=item.color;
     b.innerHTML=`<span style="${item.color?`color:${esc(item.color)}`:''}">${esc(item.icon||'◆')}</span><b>${esc(item.label||'App')}</b><small>${esc(item.cat||typeLabel(item.type))}</small>`;
     b.onclick=()=>runLauncherItem(item);
-    b.title=(item.value||item.type);
+    b.title=(item.value||item.package||item.type);
     grid.appendChild(b);
   });
   renderLauncherList();
@@ -156,7 +204,8 @@ function renderLauncherList(){
   const list=$('#launcherList'); list.innerHTML='';
   launcher.items.forEach((item,idx)=>{
     const li=document.createElement('li');
-    li.innerHTML=`<div class="launcher-meta"><span class="ico" style="${item.color?`color:${esc(item.color)}`:''}">${esc(item.icon||'◆')}</span><div style="min-width:0"><span class="name">${esc(item.label||'')}</span><span class="dest">${esc((item.type==='internal'?('funció: '+item.value):(item.value||'(sense valor)')))} ${item.cat?('· '+esc(item.cat)):''}</span></div></div><div class="row-actions"><button data-up="${idx}">▲</button><button data-down="${idx}">▼</button><button data-dup="${idx}">DUP</button><button data-edit="${item.id}">EDITA</button><button class="danger" data-del="${item.id}">×</button></div>`;
+    const dest = item.type==='internal' ? ('funció: '+item.value) : (item.value || item.package || '(sense valor)');
+    li.innerHTML=`<div class="launcher-meta"><span class="ico" style="${item.color?`color:${esc(item.color)}`:''}">${esc(item.icon||'◆')}</span><div style="min-width:0"><span class="name">${esc(item.label||'')}</span><span class="dest">${esc(dest)} ${item.package?('· pkg:'+esc(item.package)):''} ${item.cat?('· '+esc(item.cat)):''}</span></div></div><div class="row-actions"><button data-up="${idx}">▲</button><button data-down="${idx}">▼</button><button data-dup="${idx}">DUP</button><button data-edit="${item.id}">EDITA</button><button class="danger" data-del="${item.id}">×</button></div>`;
     list.appendChild(li);
   });
   list.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit));
@@ -184,7 +233,7 @@ function renderCatalog(){
 }
 function addFromCatalog(a){
   if(launcher.items.some(i=>i.label===a.label && i.value===a.value)){toast('Ja existeix: '+a.label); return;}
-  launcher.items.push({id:uid(),icon:a.icon,label:a.label,type:a.type,value:a.value,cat:a.cat,color:''});
+  launcher.items.push({id:uid(),icon:a.icon,label:a.label,type:a.type,value:a.value,cat:a.cat,color:'',package:a.package||'',fallback:a.fallback||''});
   saveLauncher(); renderLauncher(); toast('Afegit: '+a.label); log('LAUNCHER ADD '+a.label);
 }
 
@@ -195,9 +244,17 @@ function openEditor(id){
   $('#editId').value=item?.id||''; $('#editLabel').value=item?.label||''; $('#editIcon').value=item?.icon||'';
   $('#editType').value=item?.type||'url'; $('#editInternal').value=(item?.type==='internal'?item.value:'locate');
   $('#editValue').value=(item?.type==='internal'?'':(item?.value||'')); $('#editCat').value=item?.cat||''; $('#editColor').value=item?.color||'#22dce8';
+  $('#editPackage').value=item?.package||''; $('#editFallback').value=item?.fallback||'';
   syncEditorFields(); $('#editLabel').focus();
 }
-function syncEditorFields(){const t=$('#editType').value; $('#internalWrap').hidden=t!=='internal'; $('#valueWrap').hidden=t==='internal'; $('#editValue').placeholder = t==='tel' ? '+34123456789' : t==='sms' ? '+34123456789' : t==='mailto' ? 'nom@domini.cat' : 'https://...';}
+function syncEditorFields(){
+  const t=$('#editType').value;
+  $('#internalWrap').hidden=t!=='internal';
+  $('#valueWrap').hidden=t==='internal';
+  $('#pkgWrap').hidden=!(t==='scheme'||t==='intent');
+  $('#fallbackWrap').hidden=!(t==='scheme'||t==='intent');
+  $('#editValue').placeholder = t==='tel' ? '+34123456789' : t==='sms' ? '+34123456789' : t==='mailto' ? 'nom@domini.cat' : t==='scheme' ? 'whatsapp://send?text=hola / spotify: / geo:0,0?q=Barcelona' : t==='intent' ? 'intent://...#Intent;scheme=https;package=com.android.chrome;end' : 'https://...';
+}
 $('#editType').onchange=syncEditorFields;
 $('#launcherConfigBtn').onclick=()=>{$('#launcherConfig').hidden=!$('#launcherConfig').hidden;};
 $('#addLauncherBtn').onclick=()=>openEditor(null);
@@ -210,11 +267,19 @@ $('#saveLauncherBtn').onclick=()=>{
   const value = type==='internal' ? $('#editInternal').value : $('#editValue').value.trim();
   const cat=$('#editCat').value.trim().slice(0,20);
   const color=$('#editColor').value;
+  const pkg=($('#editPackage')?.value||'').trim();
+  const fallback=($('#editFallback')?.value||'').trim();
   if(!label){toast('Posa una etiqueta');return;}
   if(type==='url' && value && !/^https?:\/\//i.test(value)){toast('La URL ha de començar per https://');return;}
+  if(type==='scheme' && value && !isSafeSchemeUrl(value)){toast('Esquema no vàlid (ex: whatsapp://, spotify:, geo:)');return;}
+  if(type==='scheme' && !value && !pkg){toast('Posa un esquema o un paquet Android');return;}
+  if(type==='intent' && value && !/^intent:/i.test(value)){toast('Intent no vàlid (ha de començar per intent://)');return;}
+  if(type==='intent' && !value && !pkg){toast('Posa un intent:// o un paquet Android');return;}
+  if((type==='scheme'||type==='intent') && pkg && !/^[A-Za-z0-9_.]+$/.test(pkg)){toast('Paquet Android no vàlid (ex: com.whatsapp)');return;}
   if((type==='tel'||type==='sms') && value && !/^[+\d\s()-]{3,}$/.test(value)){toast('Número no vàlid');return;}
   if(type==='mailto' && value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)){toast('Correu no vàlid');return;}
-  const next={id,label,icon,type,value,cat,color};
+  if(fallback && !/^https?:\/\//i.test(fallback)){toast('Fallback ha de ser https://');return;}
+  const next={id,label,icon,type,value,cat,color,package:pkg,fallback};
   const i=launcher.items.findIndex(x=>x.id===id);
   if(i>=0) launcher.items[i]=next; else launcher.items.push(next);
   saveLauncher(); renderLauncher(); $('#launcherEditor').hidden=true; toast('Icona guardada'); log('LAUNCHER ITEM SAVED');
