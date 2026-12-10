@@ -130,7 +130,26 @@ const APP_CATALOG=[
   {cat:'Android Apps',icon:'📦',label:'Amazon (app)',type:'scheme',value:'com.amazon.mobile.shopping://',package:'com.amazon.mShop.android.shopping',fallback:'https://www.amazon.es/'},
   {cat:'Android Apps',icon:'🎵',label:'TikTok (app)',type:'scheme',value:'snssdk1233://',package:'com.zhiliaoapp.musically',fallback:'https://www.tiktok.com/'},
   {cat:'Android Apps',icon:'🐦',label:'X (app)',type:'scheme',value:'twitter://',package:'com.twitter.android',fallback:'https://x.com/'},
-  {cat:'Android Apps',icon:'💼',label:'LinkedIn (app)',type:'scheme',value:'linkedin://',package:'com.linkedin.android',fallback:'https://www.linkedin.com/'}
+  {cat:'Android Apps',icon:'💼',label:'LinkedIn (app)',type:'scheme',value:'linkedin://',package:'com.linkedin.android',fallback:'https://www.linkedin.com/'},
+  {cat:'Android Apps',icon:'📧',label:'Outlook (app)',type:'intent',value:'',package:'com.microsoft.office.outlook',fallback:'https://outlook.live.com/'},
+  {cat:'Android Apps',icon:'👥',label:'Teams (app)',type:'intent',value:'',package:'com.microsoft.teams',fallback:'https://teams.microsoft.com/'},
+  {cat:'Android Apps',icon:'📹',label:'Zoom (app)',type:'intent',value:'',package:'us.zoom.videomeetings',fallback:'https://app.zoom.us/'},
+  {cat:'Android Apps',icon:'📌',label:'Pinterest (app)',type:'scheme',value:'pinterest://',package:'com.pinterest',fallback:'https://www.pinterest.com/'},
+  {cat:'Android Apps',icon:'🤖',label:'Reddit (app)',type:'scheme',value:'reddit://',package:'com.reddit.frontpage',fallback:'https://www.reddit.com/'},
+  {cat:'Android Apps',icon:'👻',label:'Snapchat (app)',type:'scheme',value:'snapchat://',package:'com.snapchat.android',fallback:'https://www.snapchat.com/'},
+  {cat:'Android Apps',icon:'🧵',label:'Threads (app)',type:'scheme',value:'barcelona://',package:'com.instagram.barcelona',fallback:'https://www.threads.net/'},
+  {cat:'Android Apps',icon:'🎬',label:'CapCut (app)',type:'intent',value:'',package:'com.lemon.lvoverseas',fallback:'https://www.capcut.com/'},
+  {cat:'Android Apps',icon:'🛍',label:'AliExpress (app)',type:'intent',value:'',package:'com.alibaba.aliexpresshd',fallback:'https://www.aliexpress.com/'},
+  {cat:'Android Apps',icon:'🏷',label:'Wallapop (app)',type:'intent',value:'',package:'com.wallapop',fallback:'https://es.wallapop.com/'},
+  {cat:'Android Apps',icon:'🍔',label:'Glovo (app)',type:'intent',value:'',package:'com.glovo',fallback:'https://glovoapp.com/'},
+  {cat:'Android Apps',icon:'🚕',label:'Uber (app)',type:'scheme',value:'uber://',package:'com.ubercab',fallback:'https://m.uber.com/'},
+  {cat:'Android Apps',icon:'🏠',label:'Airbnb (app)',type:'intent',value:'',package:'com.airbnb.android',fallback:'https://www.airbnb.com/'},
+  {cat:'Android Apps',icon:'💳',label:'PayPal (app)',type:'intent',value:'',package:'com.paypal.android.p2pmobile',fallback:'https://www.paypal.com/'},
+  {cat:'Android Apps',icon:'📈',label:'Revolut (app)',type:'intent',value:'',package:'com.revolut.revolut',fallback:'https://www.revolut.com/'},
+  {cat:'Android Apps',icon:'🏦',label:'ING (app)',type:'intent',value:'',package:'www.ingdirect.nativeframe',fallback:'https://www.ing.es/'},
+  {cat:'Android Apps',icon:'🏦',label:'Santander (app)',type:'intent',value:'',package:'es.bancosantander.apps',fallback:'https://www.bancosantander.es/'},
+  {cat:'Android Apps',icon:'🎵',label:'Shazam (app)',type:'intent',value:'',package:'com.shazam.android',fallback:'https://www.shazam.com/'},
+  {cat:'Android Apps',icon:'🗒',label:'Notes/Keep (app)',type:'intent',value:'',package:'com.google.android.keep',fallback:'https://keep.google.com/'}
 ];
 
 const TEMPLATES = {
@@ -141,7 +160,8 @@ const TEMPLATES = {
   device: {label:'Utilitats dispositiu', picks:['Telèfon','SMS','Correu','Contactes','Ubicació','Escàner QR','Vibració','Compartir','Mapa','Google Search']},
   gamer: {label:'Gamer', picks:['Twitch','Discord','YouTube','Steam','Epic Games','Xbox Cloud','Chess.com','Reddit','Spotify','Compartir']},
   student: {label:'Estudiant', picks:['Gmail','Calendar','Drive','Docs','Notion','Translate','YouTube','ChatGPT','GitHub','Google Maps']},
-  catalunya: {label:'Catalunya/BCN', picks:['TMB','Gencat','Ajuntament BCN','3Cat','La Meva Salut','Àrea Verda BCN','Renfe','Google Maps','Meteo/GPS','WhatsApp']}
+  catalunya: {label:'Catalunya/BCN', picks:['TMB','Gencat','Ajuntament BCN','3Cat','La Meva Salut','Àrea Verda BCN','Renfe','Google Maps','Meteo/GPS','WhatsApp']},
+  mostused: {label:'Més usades (Android)', picks:['WhatsApp (app)','Instagram (app)','TikTok (app)','YouTube (app)','Gmail (app)','Google Maps','Spotify (app)','Chrome (app)','Telegram (app)','Fotos (app)']}
 };
 function catalogByLabel(name){return APP_CATALOG.find(a=>a.label===name)}
 function buildTemplate(key){const t=TEMPLATES[key]; if(!t) return defaultLauncher(); const items=t.picks.map(n=>{const a=catalogByLabel(n); return a?{id:uid(),icon:a.icon,label:a.label,type:a.type,value:a.value,cat:a.cat,color:a.color||''}:{id:uid(),icon:'◆',label:n,type:'url',value:'https://',cat:''}}); return {profile:key,items}; }
@@ -348,6 +368,7 @@ $('#openPackageBtn').onclick=()=>{
   const url=buildIntentUrl(pkg,'','https://play.google.com/store/apps/details?id='+encodeURIComponent(pkg));
   log('OPEN PACKAGE '+pkg); location.href=url;
 };
+document.querySelectorAll('[data-pkg]').forEach(b=>b.onclick=()=>{ $('#quickPackage').value=b.dataset.pkg; toast('Paquet: '+b.dataset.pkg); });
 
 function initLauncherUI(){
   const sel=$('#launcherProfile'); sel.innerHTML=''; Object.keys(TEMPLATES).forEach(k=>{const o=document.createElement('option'); o.value=k; o.textContent=TEMPLATES[k].label; sel.appendChild(o);});
