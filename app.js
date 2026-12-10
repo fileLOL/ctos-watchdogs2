@@ -100,7 +100,37 @@ const APP_CATALOG=[
   {cat:'IA',icon:'✍',label:'Poe',type:'url',value:'https://poe.com/'},{cat:'IA',icon:'🌞',label:'Mistral',type:'url',value:'https://chat.mistral.ai/'},{cat:'IA',icon:'🔬',label:'DeepSeek',type:'url',value:'https://chat.deepseek.com/'},{cat:'IA',icon:'🧩',label:'HuggingChat',type:'url',value:'https://huggingface.co/chat/'},
 
   {cat:'Jocs',icon:'🎮',label:'Twitch',type:'url',value:'https://www.twitch.tv/'},{cat:'Jocs',icon:'🕹',label:'Steam',type:'url',value:'https://store.steampowered.com/'},{cat:'Jocs',icon:'🎯',label:'Epic Games',type:'url',value:'https://store.epicgames.com/'},{cat:'Jocs',icon:'👾',label:'Xbox Cloud',type:'url',value:'https://www.xbox.com/play'},
-  {cat:'Jocs',icon:'♟',label:'Chess.com',type:'url',value:'https://www.chess.com/'},{cat:'Jocs',icon:'🧩',label:'Lichess',type:'url',value:'https://lichess.org/'},{cat:'Jocs',icon:'🎲',label:'Board Game Arena',type:'url',value:'https://boardgamearena.com/'},{cat:'Jocs',icon:'🟩',label:'Wordle',type:'url',value:'https://www.nytimes.com/games/wordle/index.html'}
+  {cat:'Jocs',icon:'♟',label:'Chess.com',type:'url',value:'https://www.chess.com/'},{cat:'Jocs',icon:'🧩',label:'Lichess',type:'url',value:'https://lichess.org/'},{cat:'Jocs',icon:'🎲',label:'Board Game Arena',type:'url',value:'https://boardgamearena.com/'},{cat:'Jocs',icon:'🟩',label:'Wordle',type:'url',value:'https://www.nytimes.com/games/wordle/index.html'},
+  {cat:'Android Apps',icon:'📞',label:'Telèfon (app)',type:'intent',value:'',package:'com.google.android.dialer',fallback:''},
+  {cat:'Android Apps',icon:'💬',label:'Missatges (app)',type:'intent',value:'',package:'com.google.android.apps.messaging',fallback:''},
+  {cat:'Android Apps',icon:'📷',label:'Càmera (app)',type:'intent',value:'',package:'com.google.android.GoogleCamera',fallback:''},
+  {cat:'Android Apps',icon:'🖼',label:'Fotos (app)',type:'intent',value:'',package:'com.google.android.apps.photos',fallback:'https://photos.google.com/'},
+  {cat:'Android Apps',icon:'⚙',label:'Ajustos (app)',type:'intent',value:'intent:#Intent;action=android.settings.SETTINGS;end',package:'com.android.settings',fallback:''},
+  {cat:'Android Apps',icon:'🕐',label:'Rellotge (app)',type:'intent',value:'',package:'com.google.android.deskclock',fallback:''},
+  {cat:'Android Apps',icon:'📅',label:'Calendari (app)',type:'intent',value:'',package:'com.google.android.calendar',fallback:'https://calendar.google.com/'},
+  {cat:'Android Apps',icon:'🧮',label:'Calculadora (app)',type:'intent',value:'',package:'com.google.android.calculator',fallback:''},
+  {cat:'Android Apps',icon:'📁',label:'Fitxers (app)',type:'intent',value:'',package:'com.google.android.documentsui',fallback:''},
+  {cat:'Android Apps',icon:'▶',label:'YouTube (app)',type:'scheme',value:'vnd.youtube://',package:'com.google.android.youtube',fallback:'https://www.youtube.com/'},
+  {cat:'Android Apps',icon:'🎧',label:'Spotify (app)',type:'scheme',value:'spotify://',package:'com.spotify.music',fallback:'https://open.spotify.com/'},
+  {cat:'Android Apps',icon:'✦',label:'WhatsApp (app)',type:'scheme',value:'whatsapp://send',package:'com.whatsapp',fallback:'https://wa.me/'},
+  {cat:'Android Apps',icon:'◉',label:'Instagram (app)',type:'scheme',value:'instagram://app',package:'com.instagram.android',fallback:'https://www.instagram.com/'},
+  {cat:'Android Apps',icon:'📍',label:'Maps (app)',type:'scheme',value:'geo:0,0?q=Barcelona',package:'com.google.android.apps.maps',fallback:'https://www.google.com/maps'},
+  {cat:'Android Apps',icon:'🛒',label:'Play Store (app)',type:'scheme',value:'market://search?q=',package:'com.android.vending',fallback:'https://play.google.com/'},
+  {cat:'Android Apps',icon:'📧',label:'Gmail (app)',type:'scheme',value:'googlegmail://',package:'com.google.android.gm',fallback:'https://mail.google.com/'},
+  {cat:'Android Apps',icon:'🌐',label:'Chrome (app)',type:'intent',value:'',package:'com.android.chrome',fallback:'https://www.google.com/'},
+  {cat:'Android Apps',icon:'🎵',label:'YouTube Music (app)',type:'scheme',value:'youtubemusic://',package:'com.google.android.apps.youtube.music',fallback:'https://music.youtube.com/'},
+  {cat:'Android Apps',icon:'☁',label:'Drive (app)',type:'intent',value:'',package:'com.google.android.apps.docs',fallback:'https://drive.google.com/'},
+  {cat:'Android Apps',icon:'📺',label:'Netflix (app)',type:'scheme',value:'nflx://',package:'com.netflix.mediaclient',fallback:'https://www.netflix.com/'},
+  {cat:'Android Apps',icon:'📘',label:'Facebook (app)',type:'scheme',value:'fb://',package:'com.facebook.katana',fallback:'https://www.facebook.com/'},
+  {cat:'Android Apps',icon:'💬',label:'Telegram (app)',type:'scheme',value:'tg://',package:'org.telegram.messenger',fallback:'https://web.telegram.org/'},
+  {cat:'Android Apps',icon:'🎮',label:'Discord (app)',type:'scheme',value:'discord://',package:'com.discord',fallback:'https://discord.com/app'},
+  {cat:'Android Apps',icon:'🗺',label:'Waze (app)',type:'scheme',value:'waze://',package:'com.waze',fallback:'https://www.waze.com/'},
+  {cat:'Android Apps',icon:'🏦',label:'CaixaBank (app)',type:'intent',value:'',package:'es.lacaixa.mobile.android.newwapicon',fallback:'https://www.caixabank.es/'},
+  {cat:'Android Apps',icon:'🏦',label:'BBVA (app)',type:'intent',value:'',package:'com.bbva.bbvacontigo',fallback:'https://www.bbva.es/'},
+  {cat:'Android Apps',icon:'📦',label:'Amazon (app)',type:'scheme',value:'com.amazon.mobile.shopping://',package:'com.amazon.mShop.android.shopping',fallback:'https://www.amazon.es/'},
+  {cat:'Android Apps',icon:'🎵',label:'TikTok (app)',type:'scheme',value:'snssdk1233://',package:'com.zhiliaoapp.musically',fallback:'https://www.tiktok.com/'},
+  {cat:'Android Apps',icon:'🐦',label:'X (app)',type:'scheme',value:'twitter://',package:'com.twitter.android',fallback:'https://x.com/'},
+  {cat:'Android Apps',icon:'💼',label:'LinkedIn (app)',type:'scheme',value:'linkedin://',package:'com.linkedin.android',fallback:'https://www.linkedin.com/'}
 ];
 
 const TEMPLATES = {
@@ -138,14 +168,17 @@ function isSafeSchemeUrl(v){
 }
 function buildIntentUrl(pkg, schemeUrl, fallback){
   const safePkg=(pkg||'').trim();
-  let path='//';
+  let path='';
+  let scheme='';
   if(schemeUrl){
-    const m=schemeUrl.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\/?(.*)$/);
-    if(m){ path='//'+m[2]; }
+    const m=schemeUrl.match(/^([a-zA-Z][a-zA-Z0-9+.\-]*):\/\/?(.*)$/);
+    if(m){ scheme=m[1]; path=m[2] ? '//'+m[2] : ''; }
+    else { const m2=schemeUrl.match(/^([a-zA-Z][a-zA-Z0-9+.\-]*):(.*)$/); if(m2){ scheme=m2[1]; path=m2[2]; } }
   }
   let intent='intent:'+path+'#Intent;';
-  if(schemeUrl){ const m=schemeUrl.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):/); if(m) intent += 'scheme='+m[1]+';'; }
+  if(scheme) intent += 'scheme='+scheme+';';
   if(safePkg) intent += 'package='+encodeURIComponent(safePkg)+';';
+  if(!scheme && safePkg) intent += 'action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;';
   if(fallback && /^https?:\/\//i.test(fallback)) intent += 'S.browser_fallback_url='+encodeURIComponent(fallback)+';';
   intent += 'end';
   return intent;
@@ -162,7 +195,12 @@ function runLauncherItem(item){
     open(v,'_blank','noopener'); return;
   }
   if(item.type==='scheme'){
-    let v=(item.value||'').trim(); if(!v){toast("Falta l'esquema de l'app (ex: whatsapp://send)");return;}
+    let v=(item.value||'').trim();
+    if(!v && item.package && /Android/i.test(navigator.userAgent)){
+      location.href = buildIntentUrl(item.package, '', item.fallback||('https://play.google.com/store/apps/details?id='+encodeURIComponent(item.package)));
+      return;
+    }
+    if(!v){toast("Falta l'esquema o el paquet Android");return;}
     if(!isSafeSchemeUrl(v)){toast('Esquema no vàlid');return;}
     // try opening app scheme; for Android package fallback build intent when package provided
     if(item.package && /Android/i.test(navigator.userAgent)){
@@ -304,6 +342,12 @@ $('#exportLauncherBtn').onclick=()=>{const blob=new Blob([JSON.stringify(launche
 $('#importLauncherBtn').onclick=()=>$('#importLauncherFile').click();
 $('#importLauncherFile').onchange=async(e)=>{const f=e.target.files[0]; if(!f) return; try{const s=JSON.parse(await f.text()); if(!Array.isArray(s.items)) throw 0; launcher=migrate({profile:s.profile||'personal',items:s.items}); saveLauncher(); renderLauncher(); toast('Configuració importada'); log('LAUNCHER IMPORTED');}catch(err){toast('Fitxer JSON no vàlid')} e.target.value='';};
 $('#clearLauncherBtn').onclick=()=>{if(!confirm('Esborrar totes les icones del llançador?'))return; launcher.items=[]; saveLauncher(); renderLauncher(); toast('Llançador buit');};
+$('#openPackageBtn').onclick=()=>{
+  const pkg=($('#quickPackage').value||'').trim();
+  if(!/^[A-Za-z0-9_.]+$/.test(pkg)){toast('Paquet no vàlid (ex: com.whatsapp)');return;}
+  const url=buildIntentUrl(pkg,'','https://play.google.com/store/apps/details?id='+encodeURIComponent(pkg));
+  log('OPEN PACKAGE '+pkg); location.href=url;
+};
 
 function initLauncherUI(){
   const sel=$('#launcherProfile'); sel.innerHTML=''; Object.keys(TEMPLATES).forEach(k=>{const o=document.createElement('option'); o.value=k; o.textContent=TEMPLATES[k].label; sel.appendChild(o);});

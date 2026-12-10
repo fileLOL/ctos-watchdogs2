@@ -73,6 +73,10 @@
    <button class="subaction danger-text" id="clearLauncherBtn">BUDA TOT</button>
    <input type="file" id="importLauncherFile" accept="application/json" hidden>
   </div>
+  <div class="config-row quick-pkg">
+   <label class="field grow">OBRIR APP PER PAQUET ANDROID<input id="quickPackage" placeholder="com.whatsapp / com.instagram.android / com.android.settings"></label>
+   <button class="action small" id="openPackageBtn">OBRIR PAQUET <span>↗</span></button>
+  </div>
 
   <div class="catalog-box">
    <div class="sectionhead"><span class="tag">CATÀLEG D'APPS</span><span class="muted" id="catalogCount">0</span></div>
@@ -116,14 +120,14 @@
      </select>
     </label>
     <label class="field grow" id="valueWrap">VALOR / DESTÍ<input id="editValue" placeholder="https://... / whatsapp:// / intent://..."></label>
-    <label class="field" id="pkgWrap" hidden>PAQUET ANDROID (opcional, genera intent://)<input id="editPackage" placeholder="com.whatsapp"></label>
+    <label class="field" id="pkgWrap" hidden>PAQUET ANDROID (obrir qualsevol app instal·lada)<input id="editPackage" placeholder="com.whatsapp / com.spotify.music / com.google.android.youtube"></label>
     <label class="field" id="fallbackWrap" hidden>FALLBACK URL (si l'app no s'obre)<input id="editFallback" placeholder="https://play.google.com/store/apps/details?id=..."></label>
    </div>
    <div class="config-row">
     <button class="action small" id="saveLauncherBtn">GUARDAR ICONA <span>✓</span></button>
     <button class="subaction" id="cancelEditBtn">CANCEL·LAR</button>
    </div>
-   <p class="hint">Pot obrir qualsevol app que exposi un esquema/intent (p.ex. <code>whatsapp://</code>, <code>spotify:</code>, <code>intent://...;package=com.whatsapp;end</code>). Limitació de plataforma: una PWA/web no pot enumerar ni forçar l'obertura d'apps privades sense esquema; per això l'editor permet posar esquema/intent/paquet manualment.</p>
+   <p class="hint">Per obrir <b>qualsevol app instal·lada</b> (Android/Chrome): usa tipus <b>intent://</b> o <b>App/esquema</b> i omple el <b>paquet Android</b> (ex: <code>com.whatsapp</code>, <code>com.google.android.youtube</code>, <code>com.spotify.music</code>). També pots afegir un fallback web. Limitació del sistema: una PWA no pot llistar apps instal·lades; cal indicar paquet/esquema manualment.</p>
   </div>
 
   <div class="sectionhead list-head"><span class="tag">ICONES CONFIGURADES</span><span class="muted">EDITA / ORDENA / DUPLICA / ESBORRA</span></div>
