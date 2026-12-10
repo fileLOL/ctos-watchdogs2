@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06131b"><meta name="description" content="CTOS Barcelona — panel móvil inspirado en Watch Dogs 2">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>CTOS // BARCELONA</title>
+</head>
+<body>
+<div class="matrix" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">ct</span><div><b>ctOS <i>2.0</i></b><small>BARCELONA NETWORK</small></div></div>
+  <div class="topright"><span class="live"><em></em> SYSTEM ONLINE</span><span id="clock">--:--:--</span><button class="iconbtn" id="installBtn" title="Instalar" hidden>＋</button></div>
+</header>
+<main>
+<section class="hero panel">
+ <div class="herohead"><div><div class="eyebrow">CENTRAL OPERATIONS / BCN-01</div><h1>CONTROL <span>ROOM</span></h1></div><div class="avatar">D</div></div>
+ <div class="hero-grid">
+  <div class="metric"><small>LOCAL TIME</small><strong id="timeBig">--:--</strong><span id="dateText">CARGANDO...</span></div>
+  <div class="metric"><small>DEVICE STATUS</small><strong class="cyan" id="deviceStatus">ONLINE</strong><span id="deviceModel">ANDROID DEVICE</span></div>
+  <div class="metric"><small>BATTERY</small><strong id="battery">--%</strong><span id="charging">STATUS UNKNOWN</span></div>
+ </div>
+ <div class="statusline"><span>NETWORK INTEGRITY</span><div class="bar"><i id="netBar"></i></div><b id="network">CHECKING</b></div>
+</section>
+<section class="grid2">
+ <article class="panel weather">
+  <div class="sectionhead"><span class="tag">01 / ENVIRONMENT</span><span class="dot"></span></div><h2>WEATHER <small>BARCELONA</small></h2>
+  <div class="weatherrow"><div><strong id="temp">--°</strong><p id="weatherDesc">Esperando ubicación</p></div><div class="weathericon" id="weatherIcon">◌</div></div>
+  <div class="weatherfoot"><span>HUMIDITY <b id="humidity">--%</b></span><span>WIND <b id="wind">-- km/h</b></span></div>
+  <button class="action" id="weatherBtn">LOCALIZAR Y ACTUALIZAR <span>↗</span></button>
+ </article>
+ <article class="panel location">
+  <div class="sectionhead"><span class="tag">02 / GEOINT</span><span class="dot"></span></div><h2>LOCATION <small>GPS MODULE</small></h2>
+  <div class="coords"><strong id="coords">NO FIX</strong><span id="accuracy">GPS STANDBY</span></div>
+  <div class="mapmini"><div class="mapgrid"></div><div class="mapcross">⌖</div><span>BCN // MAP GRID</span></div>
+  <button class="action" id="locBtn">OBTENER POSICIÓN <span>⌖</span></button>
+ </article>
+</section>
+<section class="panel">
+ <div class="sectionhead"><span class="tag">03 / CITY NETWORK</span><span class="muted">BARCELONA</span></div>
+ <h2>CITY MAP <small>OPEN STREET MAP</small></h2>
+ <div class="mapframe"><iframe title="Mapa de Barcelona" src="https://www.openstreetmap.org/export/embed.html?bbox=2.105%2C41.34%2C2.22%2C41.46&layer=mapnik" loading="lazy"></iframe></div>
+ <button class="action" id="openMap">ABRIR MAPA COMPLETO <span>↗</span></button>
+</section>
+<section class="panel">
+ <div class="sectionhead"><span class="tag">04 / DEVICE TOOLS</span><span class="muted">LOCAL ACCESS</span></div><h2>QUICK ACCESS <small>AUTHORIZED MODULES</small></h2>
+ <div class="toolgrid">
+  <button class="tool" data-action="phone"><span>☎</span><b>PHONE</b><small>Marcar número</small></button>
+  <button class="tool" data-action="sms"><span>▤</span><b>MESSAGES</b><small>Abrir SMS</small></button>
+  <button class="tool" data-action="email"><span>✉</span><b>INBOX</b><small>Abrir correo</small></button>
+  <button class="tool" data-action="contacts"><span>◉</span><b>CONTACTS</b><small>Selector Android</small></button>
+  <button class="tool" data-action="share"><span>⌁</span><b>SHARE</b><small>Compartir panel</small></button>
+  <button class="tool" data-action="vibrate"><span>〰</span><b>HAPTIC</b><small>Vibración</small></button>
+ </div>
+ <p class="hint">Android protege los registros de llamadas, SMS y contactos. CTOS abre las aplicaciones o selectores oficiales; no lee datos privados en segundo plano.</p>
+</section>
+<section class="panel launcher" id="launcherSection">
+ <div class="sectionhead"><span class="tag">05 / APP LAUNCHER</span><div class="head-actions"><span class="muted" id="launcherProfileLabel">PERSONAL</span><button class="mini-btn" id="launcherConfigBtn">CONFIG</button></div></div>
+ <h2>APP LAUNCHER <small>CUSTOM SHORTCUTS</small></h2>
+ <div class="toolgrid" id="launcherGrid"></div>
+ <div class="launcher-config" id="launcherConfig" hidden>
+  <div class="config-row">
+   <label class="field grow">PERFIL DIGITAL
+    <select id="launcherProfile">
+     <option value="personal">Personal</option>
+     <option value="professional">Professional</option>
+     <option value="creator">Creador</option>
+     <option value="traveler">Viatger</option>
+     <option value="device">Utilitats dispositiu</option>
+    </select>
+   </label>
+   <button class="action small" id="applyTemplateBtn">APLICAR PLANTILLA <span>+</span></button>
+  </div>
+  <div class="config-row">
+   <button class="subaction" id="addLauncherBtn">+ AFEGIR ICONA</button>
+   <button class="subaction" id="resetLauncherBtn">RESTABLIR PERFIL</button>
+  </div>
+  <div id="launcherEditor" class="launcher-editor" hidden>
+   <input type="hidden" id="editId">
+   <div class="config-grid">
+    <label class="field">ETIQUETA<input id="editLabel" maxlength="18" placeholder="Nom"></label>
+    <label class="field">ICONA<input id="editIcon" maxlength="4" placeholder="☎"></label>
+    <label class="field">TIPUS
+     <select id="editType">
+      <option value="url">Web URL (https)</option>
+      <option value="tel">Telèfon (tel:)</option>
+      <option value="sms">SMS (sms:)</option>
+      <option value="mailto">Correu (mailto:)</option>
+      <option value="internal">Funció interna</option>
+     </select>
+    </label>
+    <label class="field" id="internalWrap" hidden>FUNCIÓ INTERNA
+     <select id="editInternal">
+      <option value="locate">Localitzar / Meteo</option>
+      <option value="map">Obrir mapa</option>
+      <option value="scan">Obrir escàner</option>
+      <option value="share">Compartir</option>
+      <option value="vibrate">Vibració</option>
+      <option value="phone">Marcar número</option>
+      <option value="sms">Missatge</option>
+      <option value="email">Correu</option>
+      <option value="contacts">Contactes</option>
+     </select>
+    </label>
+    <label class="field grow" id="valueWrap">VALOR / DESTÍ<input id="editValue" placeholder="https://... / número / correu"></label>
+   </div>
+   <div class="config-row">
+    <button class="action small" id="saveLauncherBtn">GUARDAR ICONA <span>✓</span></button>
+    <button class="subaction" id="cancelEditBtn">CANCEL·LAR</button>
+   </div>
+   <p class="hint">Els accessos obren apps/URLs del sistema (https, tel, sms, mailto). Les PWA no poden llistar ni obrir qualsevol app instal·lada pel nom de paquet.</p>
+  </div>
+  <ul id="launcherList" class="launcher-list"></ul>
+ </div>
+</section>
+<section class="grid2">
+ <article class="panel scanner" id="scannerPanel">
+  <div class="sectionhead"><span class="tag">06 / VISUAL SCANNER</span><span class="muted">QR / BARCODE</span></div><h2>SCANNER</h2>
+  <video id="video" playsinline muted></video><div id="scanResult" class="scanresult">CAMERA EN ESPERA</div>
+  <button class="action" id="scanBtn">INICIAR ESCANER <span>⌁</span></button>
+  <button class="subaction" id="stopScan" hidden>DETENER CAMERA</button>
+ </article>
+ <article class="panel">
+  <div class="sectionhead"><span class="tag">07 / SYSTEM LOG</span><span class="muted">LIVE</span></div><h2>EVENT LOG</h2>
+  <ul id="logs" class="logs"><li><time>BOOT</time> CTOS interface initialized.</li></ul>
+  <button class="action" id="clearLogs">LIMPIAR REGISTRE <span>×</span></button>
+ </article>
+</section>
+<section class="panel">
+ <div class="sectionhead"><span class="tag">08 / PROFILE</span><span class="muted">LOCAL CONFIGURATION</span></div><h2>OPERATOR PROFILE</h2>
+ <label class="field">ALIAS<input id="alias" maxlength="24" placeholder="DEDSEC USER"></label>
+ <label class="field">CITY<input id="city" maxlength="32" value="Barcelona"></label>
+ <button class="action" id="saveProfile">GUARDAR PERFIL <span>✓</span></button>
+</section>
+</section>
+<footer><div class="brand mini"><span class="brandmark">ct</span><div><b>ctOS <i>2.0</i></b><small>DEDSEC-INSPIRED INTERFACE</small></div></div><span>SIMULATED CONTROL INTERFACE · v1.0</span></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
