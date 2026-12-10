@@ -27,7 +27,7 @@ const internalActions={
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=async()=>{const a=b.dataset.action;log('MODULE '+a.toUpperCase());const fn=internalActions[a]; if(fn) await fn();});
 
 /* ===== APP CATALOG ===== */
-const CATEGORIES=['Comunicació','Xarxes','Google','Microsoft','Productivitat','Multimèdia','Viatges','Compres','Finances','Notícies','Utilitats','Salut','Desenvolupament','Catalunya','IA','Jocs'];
+const CATEGORIES=['Comunicació','Xarxes','Google','Microsoft','Productivitat','Multimèdia','Viatges','Compres','Menjar','Finances','Notícies','Utilitats','Salut','Esport','Desenvolupament','Catalunya','IA','Jocs','Android Apps'];
 const APP_CATALOG=[
   {cat:'Comunicació',icon:'✆',label:'Telèfon',type:'internal',value:'phone'},{cat:'Comunicació',icon:'✉',label:'SMS',type:'internal',value:'sms'},{cat:'Comunicació',icon:'@',label:'Correu',type:'internal',value:'email'},{cat:'Comunicació',icon:'☺',label:'Contactes',type:'internal',value:'contacts'},
   {cat:'Comunicació',icon:'✦',label:'WhatsApp',type:'scheme',value:'whatsapp://send',package:'com.whatsapp',fallback:'https://wa.me/'},{cat:'Comunicació',icon:'✈',label:'Telegram',type:'scheme',value:'tg://',package:'org.telegram.messenger',fallback:'https://web.telegram.org/'},{cat:'Comunicació',icon:'◈',label:'Signal',type:'scheme',value:'sgnl://',package:'org.thoughtcrime.securesms',fallback:'https://signal.org/'},{cat:'Comunicació',icon:'💬',label:'Messenger',type:'scheme',value:'fb-messenger://',package:'com.facebook.orca',fallback:'https://www.messenger.com/'},
@@ -149,7 +149,56 @@ const APP_CATALOG=[
   {cat:'Android Apps',icon:'🏦',label:'ING (app)',type:'intent',value:'',package:'www.ingdirect.nativeframe',fallback:'https://www.ing.es/'},
   {cat:'Android Apps',icon:'🏦',label:'Santander (app)',type:'intent',value:'',package:'es.bancosantander.apps',fallback:'https://www.bancosantander.es/'},
   {cat:'Android Apps',icon:'🎵',label:'Shazam (app)',type:'intent',value:'',package:'com.shazam.android',fallback:'https://www.shazam.com/'},
-  {cat:'Android Apps',icon:'🗒',label:'Notes/Keep (app)',type:'intent',value:'',package:'com.google.android.keep',fallback:'https://keep.google.com/'}
+  {cat:'Android Apps',icon:'🗒',label:'Notes/Keep (app)',type:'intent',value:'',package:'com.google.android.keep',fallback:'https://keep.google.com/'},
+  {cat:'Menjar',icon:'🍔',label:'Glovo (app)',type:'intent',value:'',package:'com.glovo',fallback:'https://glovoapp.com/'},
+  {cat:'Menjar',icon:'🥡',label:'Uber Eats',type:'intent',value:'',package:'com.ubercab.eats',fallback:'https://www.ubereats.com/'},
+  {cat:'Menjar',icon:'🍕',label:'Just Eat (app)',type:'intent',value:'',package:'com.justeat.app.es',fallback:'https://www.just-eat.es/'},
+  {cat:'Menjar',icon:'🛵',label:'Deliveroo',type:'url',value:'https://deliveroo.es/'},
+
+  {cat:'Finances',icon:'💸',label:'Revolut (app)',type:'intent',value:'',package:'com.revolut.revolut',fallback:'https://www.revolut.com/'},
+  {cat:'Finances',icon:'💳',label:'PayPal (app)',type:'intent',value:'',package:'com.paypal.android.p2pmobile',fallback:'https://www.paypal.com/'},
+  {cat:'Finances',icon:'📊',label:'Google Finance',type:'url',value:'https://www.google.com/finance/'},
+  {cat:'Finances',icon:'🏦',label:'N26',type:'intent',value:'',package:'de.number26.android',fallback:'https://n26.com/'},
+  {cat:'Finances',icon:'🪙',label:'Crypto.com',type:'url',value:'https://crypto.com/'},
+  {cat:'Finances',icon:'📈',label:'eToro',type:'url',value:'https://www.etoro.com/'},
+  {cat:'Finances',icon:'🏦',label:'ING (app)',type:'intent',value:'',package:'www.ingdirect.nativeframe',fallback:'https://www.ing.es/'},
+
+  {cat:'Esport',icon:'⚽',label:'Marca',type:'url',value:'https://www.marca.com/'},
+  {cat:'Esport',icon:'🏀',label:'AS',type:'url',value:'https://as.com/'},
+  {cat:'Esport',icon:'🏟',label:'Mundo Deportivo',type:'url',value:'https://www.mundodeportivo.com/'},
+  {cat:'Esport',icon:'📺',label:'DAZN',type:'url',value:'https://www.dazn.com/'},
+  {cat:'Esport',icon:'🏆',label:'LaLiga',type:'url',value:'https://www.laliga.com/'},
+  {cat:'Esport',icon:'🥅',label:'OneFootball',type:'intent',value:'',package:'de.motain.iliga',fallback:'https://onefootball.com/'},
+  {cat:'Esport',icon:'📊',label:'FotMob',type:'intent',value:'',package:'com.mobilefootie.wc2010',fallback:'https://www.fotmob.com/'},
+  {cat:'Esport',icon:'🏎',label:'F1',type:'url',value:'https://www.formula1.com/'},
+  {cat:'Esport',icon:'🏀',label:'NBA',type:'url',value:'https://www.nba.com/'},
+  {cat:'Esport',icon:'🚴',label:'Strava (app)',type:'intent',value:'',package:'com.strava',fallback:'https://www.strava.com/'},
+  {cat:'Esport',icon:'🏋',label:'Nike Training',type:'url',value:'https://www.nike.com/ntc-app'},
+  {cat:'Esport',icon:'💪',label:'Adidas Training',type:'url',value:'https://www.runtastic.com/'},
+
+  {cat:'IA',icon:'🧠',label:'ChatGPT (app)',type:'intent',value:'',package:'com.openai.chatgpt',fallback:'https://chatgpt.com/'},
+  {cat:'IA',icon:'✨',label:'Gemini (app)',type:'intent',value:'',package:'com.google.android.apps.bard',fallback:'https://gemini.google.com/'},
+  {cat:'IA',icon:'🔎',label:'Perplexity (app)',type:'intent',value:'',package:'ai.perplexity.app.android',fallback:'https://www.perplexity.ai/'},
+  {cat:'IA',icon:'🤖',label:'Copilot (app)',type:'intent',value:'',package:'com.microsoft.copilot',fallback:'https://copilot.microsoft.com/'},
+  {cat:'IA',icon:'🎙',label:'NotebookLM',type:'url',value:'https://notebooklm.google.com/'},
+
+  {cat:'Jocs',icon:'🧱',label:'Minecraft',type:'intent',value:'',package:'com.mojang.minecraftpe',fallback:'https://www.minecraft.net/'},
+  {cat:'Jocs',icon:'👑',label:'Clash Royale',type:'intent',value:'',package:'com.supercell.clashroyale',fallback:'https://supercell.com/en/games/clashroyale/'},
+  {cat:'Jocs',icon:'⭐',label:'Brawl Stars',type:'intent',value:'',package:'com.supercell.brawlstars',fallback:'https://supercell.com/en/games/brawlstars/'},
+  {cat:'Jocs',icon:'🍬',label:'Candy Crush',type:'intent',value:'',package:'com.king.candycrushsaga',fallback:'https://www.king.com/game/candycrush'},
+  {cat:'Jocs',icon:'🚗',label:'Asphalt 9',type:'intent',value:'',package:'com.gameloft.android.ANMP.GloftA9HM',fallback:'https://asphaltlegends.com/'},
+  {cat:'Jocs',icon:'🏃',label:'Subway Surfers',type:'intent',value:'',package:'com.kiloo.subwaysurf',fallback:'https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf'},
+
+  {cat:'Salut',icon:'🧠',label:'Headspace',type:'url',value:'https://www.headspace.com/'},
+  {cat:'Salut',icon:'👟',label:'Nike Run Club',type:'url',value:'https://www.nike.com/nrc-app'},
+  {cat:'Salut',icon:'💤',label:'Sleep Cycle',type:'url',value:'https://www.sleepcycle.com/'},
+
+  {cat:'Utilitats',icon:'☀',label:'AccuWeather',type:'url',value:'https://www.accuweather.com/'},
+  {cat:'Utilitats',icon:'🗓',label:'Google Tasks',type:'url',value:'https://tasks.google.com/'},
+  {cat:'Utilitats',icon:'🔑',label:'1Password',type:'url',value:'https://1password.com/'},
+  {cat:'Utilitats',icon:'🌐',label:'Traductor DeepL',type:'url',value:'https://www.deepl.com/translator'},
+  {cat:'Utilitats',icon:'📶',label:'Fast Speed Test',type:'url',value:'https://fast.com/'}
+
 ];
 
 const TEMPLATES = {
@@ -161,7 +210,12 @@ const TEMPLATES = {
   gamer: {label:'Gamer', picks:['Twitch','Discord','YouTube','Steam','Epic Games','Xbox Cloud','Chess.com','Reddit','Spotify','Compartir']},
   student: {label:'Estudiant', picks:['Gmail','Calendar','Drive','Docs','Notion','Translate','YouTube','ChatGPT','GitHub','Google Maps']},
   catalunya: {label:'Catalunya/BCN', picks:['TMB','Gencat','Ajuntament BCN','3Cat','La Meva Salut','Àrea Verda BCN','Renfe','Google Maps','Meteo/GPS','WhatsApp']},
-  mostused: {label:'Més usades (Android)', picks:['WhatsApp (app)','Instagram (app)','TikTok (app)','YouTube (app)','Gmail (app)','Google Maps','Spotify (app)','Chrome (app)','Telegram (app)','Fotos (app)']}
+  mostused: {label:'Més usades (Android)', picks:['WhatsApp (app)','Instagram (app)','TikTok (app)','YouTube (app)','Gmail (app)','Google Maps','Spotify (app)','Chrome (app)','Telegram (app)','Fotos (app)']},
+  finances: {label:'Finances', picks:['CaixaBank','BBVA','Revolut (app)','PayPal (app)','Binance','TradingView','Google Finance','Wise','Bizum info','Amazon']},
+  esports: {label:'Esport', picks:['Marca','AS','Mundo Deportivo','DAZN','OneFootball','FotMob','Strava (app)','LaLiga','YouTube','Compartir']},
+  ia: {label:'IA', picks:['ChatGPT','Gemini','Claude','Perplexity','Copilot','ChatGPT (app)','Gemini (app)','HuggingChat','DeepSeek','Mistral']},
+  menjar: {label:'Menjar', picks:['Glovo (app)','Uber Eats','Just Eat (app)','Google Maps','WhatsApp','Compartir','Amazon','PayPal (app)','Revolut (app)','Telèfon']},
+  jocs: {label:'Jocs', picks:['Twitch','Discord','YouTube','Minecraft','Clash Royale','Brawl Stars','Candy Crush','Chess.com','Steam','Compartir']}
 };
 function catalogByLabel(name){return APP_CATALOG.find(a=>a.label===name)}
 function buildTemplate(key){const t=TEMPLATES[key]; if(!t) return defaultLauncher(); const items=t.picks.map(n=>{const a=catalogByLabel(n); return a?{id:uid(),icon:a.icon,label:a.label,type:a.type,value:a.value,cat:a.cat,color:a.color||''}:{id:uid(),icon:'◆',label:n,type:'url',value:'https://',cat:''}}); return {profile:key,items}; }
